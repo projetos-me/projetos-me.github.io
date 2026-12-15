@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BØRELL — DJ &amp; Produtor Musical | Belo Horizonte</title>
+<meta name="description" content="Borell music: DJ e produtor musical de Belo Horizonte. House, tech house, melodic, funky, deep house, techno e open format para o seu evento.">
+<meta name="theme-color" content="#05060a">
+<meta property="og:title" content="BØRELL — DJ & Produtor Musical">
+<meta property="og:description" content="DJ e produtor musical de Belo Horizonte. Open format para o seu evento.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/borell.jpg">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#05060a;--fg:#eef1f8;--muted:rgba(238,241,248,.6);--line:rgba(238,241,248,.18);--wa:#25D366}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--fg);
+    background:var(--bg) url('../assets/wallpaper.jpg') center/cover no-repeat fixed;
+    -webkit-font-smoothing:antialiased;line-height:1.7;
+  }
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:radial-gradient(120% 90% at 50% 40%,rgba(5,6,10,.15) 0%,rgba(5,6,10,.7) 70%,rgba(5,6,10,.95) 100%)}
+  .wrap{position:relative;z-index:1;width:min(1080px,100%);margin:0 auto;padding:0 22px}
+
+  header{display:flex;align-items:center;justify-content:space-between;padding:max(22px,env(safe-area-inset-top)) 0 10px}
+  .brand img{height:26px;display:block;opacity:.95}
+  .lang{display:flex;gap:4px;border:1px solid var(--line);border-radius:999px;padding:3px;background:rgba(8,10,16,.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .lang button{font:inherit;font-size:11px;letter-spacing:.2em;font-weight:400;color:var(--muted);background:none;border:0;padding:6px 14px;border-radius:999px;cursor:pointer;transition:.2s}
+  .lang button[aria-pressed="true"]{background:var(--fg);color:#07080c}
+
+  .hero{display:grid;gap:38px;align-items:center;padding:34px 0 40px}
+  .poster{position:relative;justify-self:center;width:min(440px,100%)}
+  .poster img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 30px 80px rgba(0,0,0,.65)}
+  .poster::after{content:"";position:absolute;inset:0;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(238,241,248,.12);pointer-events:none}
+  .eyebrow{font-size:11px;font-weight:300;letter-spacing:.42em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+  h1{font-weight:200;font-size:clamp(32px,6.2vw,54px);line-height:1.1;letter-spacing:.04em;text-transform:uppercase}
+  h1 b{font-weight:500}
+  .lead{margin-top:20px;font-size:16px;font-weight:300;color:rgba(238,241,248,.86);max-width:48ch}
+  .rule{width:46px;height:1px;background:var(--fg);opacity:.7;margin:26px 0}
+
+  .cta{display:inline-flex;align-items:center;gap:14px;text-decoration:none;color:#07110b;background:var(--wa);
+    font-weight:500;font-size:14px;letter-spacing:.06em;padding:16px 26px;border-radius:999px;
+    box-shadow:0 10px 34px rgba(37,211,102,.28);transition:transform .25s,box-shadow .25s,filter .25s}
+  .cta:hover,.cta:focus-visible{transform:translateY(-2px);box-shadow:0 14px 42px rgba(37,211,102,.4);filter:brightness(1.05);outline:none}
+  .cta svg{width:24px;height:24px;flex:none}
+
+  section{padding:46px 0;border-top:1px solid var(--line)}
+  h2{font-weight:300;font-size:12px;letter-spacing:.42em;text-transform:uppercase;color:var(--muted);margin-bottom:22px}
+  .cols{display:grid;gap:26px}
+  p.t{font-size:16px;font-weight:300;color:rgba(238,241,248,.88);max-width:62ch}
+  p.t strong{font-weight:500;color:var(--fg)}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .chip{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:300;padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(8,10,16,.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .chip.open{border-color:rgba(238,241,248,.5)}
+  .tag{display:inline-block;margin-bottom:12px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;font-weight:500;border-bottom:1px solid var(--fg);padding-bottom:3px}
+  .final{text-align:center;padding:60px 0 40px}
+  .final p.t{margin:0 auto 28px;font-size:18px;font-weight:200}
+  footer{position:relative;z-index:1;text-align:center;padding:26px 22px max(30px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+  footer a{color:var(--muted);text-decoration:none;font-size:11px;letter-spacing:.3em;text-transform:uppercase}
+  footer a:hover{color:var(--fg)}
+  footer small{display:block;margin-top:10px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:rgba(238,241,248,.35)}
+
+  [data-lang]{display:none}
+  html[lang^="pt"] [data-lang="pt"],html[lang^="en"] [data-lang="en"]{display:revert}
+  html[lang^="pt"] span[data-lang="pt"],html[lang^="en"] span[data-lang="en"]{display:inline}
+
+  @media(min-width:860px){
+    .hero{grid-template-columns:1.1fr .9fr;gap:70px;padding:50px 0 70px}
+    .poster{order:2;justify-self:end}
+    .cols{grid-template-columns:1fr 1fr;gap:60px}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="./" aria-label="BØRELL"><img src="assets/logo.png" alt="BØRELL"></a>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-set="pt" aria-pressed="true">PT</button>
+      <button type="button" data-set="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div>
+      <p class="eyebrow"><span data-lang="pt">DJ &amp; Produtor musical · Belo Horizonte</span><span data-lang="en">DJ &amp; Music producer · Belo Horizonte, Brazil</span></p>
+      <h1><span data-lang="pt">A trilha certa para o <b>seu evento</b></span><span data-lang="en">The right soundtrack for <b>your event</b></span></h1>
+      <p class="lead">
+        <span data-lang="pt">Batida eletrônica de verdade, repertório sem fronteiras e a energia de quem vive a pista. Do primeiro drink ao último pedido de “mais uma”.</span>
+        <span data-lang="en">Real electronic beats, a repertoire without borders and the energy of someone who lives for the dancefloor. From the first drink to the last “one more song”.</span>
+      </p>
+      <div class="rule"></div>
+      <a class="cta" id="wa-top" href="https://wa.me/55SEUNUMERO" target="_blank" rel="noopener">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9.4 3 4 8.38 4 15.01c0 2.12.55 4.19 1.6 6.01L4 29l8.17-1.57a12.03 12.03 0 0 0 3.87.64C22.67 28.07 28 22.7 28 16.06 28 9.4 22.67 3 16.04 3Zm0 22.02c-1.2 0-2.38-.3-3.42-.87l-.5-.27-4.85.93.96-4.72-.3-.5a9.9 9.9 0 0 1-1.53-5.3c0-5.46 4.46-9.9 9.94-9.9 5.45 0 9.9 4.44 9.9 9.9 0 5.46-4.44 9.9-9.9 9.9l-.3-.17Zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.77-1.65-2.07-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg>
+        <span data-lang="pt">Faça o orçamento para o seu evento</span><span data-lang="en">Get a quote for your event</span>
+      </a>
+    </div>
+    <div class="poster"><img src="assets/borell.jpg" alt="BØRELL — DJ" width="1080" height="1350" fetchpriority="high"></div>
+  </div>
+
+  <section>
+    <div class="cols">
+      <div>
+        <h2><span data-lang="pt">Quem é o Borell</span><span data-lang="en">Who is Borell</span></h2>
+        <p class="t">
+          <span data-lang="pt">Por trás do <strong>BØRELL</strong> está <strong>Gabriel Lucas</strong>, DJ e produtor musical de Belo Horizonte, apaixonado por música eletrônica. Seu som atravessa o house, o tech house, o melodic tech house, o funky house, o deep house e o techno — do groove quente do início da noite ao pico da madrugada.</span>
+          <span data-lang="en">Behind <strong>BØRELL</strong> is <strong>Gabriel Lucas</strong>, a DJ and music producer from Belo Horizonte, Brazil, deeply in love with electronic music. His sound travels through house, tech house, melodic tech house, funky house, deep house and techno — from the warm groove of early evening to the peak of the night.</span>
+        </p>
+      </div>
+      <div>
+        <h2><span data-lang="pt">Estilos</span><span data-lang="en">Styles</span></h2>
+        <div class="chips">
+          <span class="chip">House</span><span class="chip">Tech House</span><span class="chip">Melodic Tech House</span>
+          <span class="chip">Funky House</span><span class="chip">Deep House</span><span class="chip">Techno</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="cols">
+      <div>
+        <span class="tag">Open Format</span>
+        <p class="t">
+          <span data-lang="pt">A <strong>Borell music</strong> vai muito além da pista eletrônica. No modo <strong>open format</strong>, o set se molda ao seu evento: MPB, funk, axé, pagode e tudo o que a sua festa pedir. Cada celebração tem a sua própria trilha — e ela é feita sob medida para você.</span>
+          <span data-lang="en"><strong>Borell music</strong> goes far beyond the electronic dancefloor. In <strong>open format</strong> mode, the set adapts to your event: MPB, funk, axé, pagode and anything else your party calls for. Every celebration has its own soundtrack — and it’s tailor-made for you.</span>
+        </p>
+      </div>
+      <div>
+        <h2><span data-lang="pt">Sob medida</span><span data-lang="en">Tailor-made</span></h2>
+        <div class="chips">
+          <span class="chip open">MPB</span><span class="chip open">Funk</span><span class="chip open">Axé</span>
+          <span class="chip open">Pagode</span><span class="chip open"><span data-lang="pt">E muito mais</span><span data-lang="en">And much more</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <p class="t">
+      <span data-lang="pt">O que importa é simples: <strong>música certa, energia lá em cima e alegria de verdade.</strong></span>
+      <span data-lang="en">What matters is simple: <strong>the right music, sky-high energy and genuine joy.</strong></span>
+    </p>
+    <a class="cta" id="wa-bottom" href="https://wa.me/55SEUNUMERO" target="_blank" rel="noopener">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9.4 3 4 8.38 4 15.01c0 2.12.55 4.19 1.6 6.01L4 29l8.17-1.57a12.03 12.03 0 0 0 3.87.64C22.67 28.07 28 22.7 28 16.06 28 9.4 22.67 3 16.04 3Zm0 22.02c-1.2 0-2.38-.3-3.42-.87l-.5-.27-4.85.93.96-4.72-.3-.5a9.9 9.9 0 0 1-1.53-5.3c0-5.46 4.46-9.9 9.94-9.9 5.45 0 9.9 4.44 9.9 9.9 0 5.46-4.44 9.9-9.9 9.9l-.3-.17Zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.77-1.65-2.07-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg>
+      <span data-lang="pt">Faça o orçamento para o seu evento</span><span data-lang="en">Get a quote for your event</span>
+    </a>
+  </section>
+</div>
+
+<footer>
+  <a href="../"><span data-lang="pt">← Meus projetos</span><span data-lang="en">← My projects</span></a>
+  <small>© Gabriel Lucas · Borell music</small>
+</footer>
+
+<script>
+  /* >>> TROQUE AQUI pelo seu número do WhatsApp (DDI+DDD+número, só dígitos). Ex.: 5531999999999 <<< */
+  var WHATSAPP_NUMBER = "55SEUNUMERO";
+  var MSG = {
+    pt: "Olá, Borell! Gostaria de fazer um orçamento para o meu evento.",
+    en: "Hi Borell! I'd like to get a quote for my event."
+  };
+  function setLang(l){
+    document.documentElement.lang = l==='en' ? 'en' : 'pt-BR';
+    document.querySelectorAll('.lang button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.set===l ? 'true':'false'); });
+    var url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(MSG[l]);
+    ['wa-top','wa-bottom'].forEach(function(id){ document.getElementById(id).href = url; });
+    document.title = l==='en' ? "BØRELL — DJ & Music Producer | Belo Horizonte" : "BØRELL — DJ & Produtor Musical | Belo Horizonte";
+    try{ localStorage.setItem('borell-lang', l); }catch(e){}
+  }
+  document.querySelectorAll('.lang button').forEach(function(b){ b.addEventListener('click', function(){ setLang(b.dataset.set); }); });
+  var saved=null; try{ saved=localStorage.getItem('borell-lang'); }catch(e){}
+  var q=new URLSearchParams(location.search).get('lang');
+  setLang(q==='en'||q==='pt' ? q : saved || ((navigator.language||'pt').toLowerCase().indexOf('pt')===0 ? 'pt' : 'en'));
+</script>
+</body>
+</html>
