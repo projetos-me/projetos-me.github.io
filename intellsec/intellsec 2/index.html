@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Intellsec — Threat Intelligence Engineering</title>
+<meta name="description" content="Intellsec: threat intelligence assessment orientado a negócio e consultoria de CTI. Maturidade, PIRs, implementação e CTI as a Service com o framework IRIS.">
+<meta name="theme-color" content="#060b14">
+<meta property="og:title" content="Intellsec — Threat Intelligence Engineering">
+<meta property="og:description" content="Cyber intelligence, protection and automations for secure decisions.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/banner.jpg">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#060b14;--panel:rgba(14,26,44,.55);--fg:#e9f1fb;--muted:rgba(233,241,251,.62);--line:rgba(60,140,255,.22);--blue:#2f7bff;--cyan:#22e5ff;--pink:#e4519a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Space Grotesk','Poppins',system-ui,sans-serif;color:var(--fg);background:var(--bg);-webkit-font-smoothing:antialiased;line-height:1.65;
+    background-image:radial-gradient(900px 500px at 80% -10%,rgba(47,123,255,.16),transparent 60%),radial-gradient(700px 500px at 0% 40%,rgba(34,229,255,.07),transparent 60%),
+      linear-gradient(rgba(60,140,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(60,140,255,.045) 1px,transparent 1px);
+    background-size:auto,auto,44px 44px,44px 44px}
+  .wrap{width:min(1080px,100%);margin:0 auto;padding:0 22px}
+  .top{display:flex;justify-content:space-between;align-items:center;padding:max(18px,env(safe-area-inset-top)) 0 14px}
+  .back{color:var(--muted);text-decoration:none;font-size:11px;letter-spacing:.28em;text-transform:uppercase}
+  .back:hover{color:var(--cyan)}
+  .lang{display:flex;gap:4px;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--panel)}
+  .lang button{font:inherit;font-size:11px;letter-spacing:.2em;color:var(--muted);background:none;border:0;padding:6px 14px;border-radius:999px;cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--cyan);color:#04101a;font-weight:500}
+  .banner{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 60px rgba(47,123,255,.12)}
+  .kicker{font-size:11px;font-weight:500;letter-spacing:.4em;text-transform:uppercase;color:var(--cyan);margin:54px 0 16px}
+  h1{font-weight:500;font-size:clamp(26px,4.6vw,42px);line-height:1.15;letter-spacing:-.01em;max-width:24ch}
+  h1 em{font-style:normal;color:var(--cyan)}
+  .lead{margin-top:20px;color:var(--muted);font-size:16px;max-width:66ch;font-weight:300}
+  section{padding:56px 0 0}
+  h2{font-size:11px;font-weight:700;letter-spacing:.4em;text-transform:uppercase;color:var(--cyan);margin-bottom:22px}
+  h2::before{content:"// ";opacity:.7}
+  .grid{display:grid;gap:14px}
+  .g4{grid-template-columns:1fr}.g3{grid-template-columns:1fr}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:border-color .25s,transform .25s}
+  .card:hover{border-color:rgba(34,229,255,.55);transform:translateY(-2px)}
+  .card svg{width:22px;height:22px;color:var(--cyan);margin-bottom:14px;display:block}
+  .card h3{font-size:14px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+  .card p{font-size:14px;color:var(--muted);font-weight:300}
+  h3.sub{font-size:20px;font-weight:500;margin:-6px 0 28px}
+  .steps{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 10px;position:relative}
+  .step{text-align:center}
+  .step b{display:grid;place-items:center;width:42px;height:42px;margin:0 auto 10px;border-radius:50%;border:1.5px solid var(--cyan);color:var(--cyan);font-weight:500;box-shadow:0 0 18px rgba(34,229,255,.35),inset 0 0 12px rgba(34,229,255,.12);background:rgba(6,11,20,.8)}
+  .step>span{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--muted)}
+  .badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#04101a;background:var(--cyan);border-radius:999px;padding:4px 10px;margin-bottom:14px}
+  .card .meta{font-size:13px;font-weight:500;color:var(--cyan);margin-bottom:8px}
+  .cta{margin-top:70px;padding:44px 26px;text-align:center;border:1px solid var(--line);border-radius:16px;
+    background:linear-gradient(180deg,rgba(47,123,255,.13),rgba(6,11,20,.4));position:relative;overflow:hidden}
+  .cta::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--cyan),var(--pink))}
+  .cta h2{font-size:clamp(26px,4.4vw,38px);letter-spacing:0;text-transform:none;font-weight:500;color:var(--fg);margin-bottom:8px}
+  .cta h2::before{content:none}.cta h2 em{font-style:normal;color:var(--cyan)}
+  .cta p{color:var(--muted);font-weight:300;margin-bottom:26px}
+  .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  .btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:500;font-size:14px;letter-spacing:.06em;padding:15px 26px;border-radius:999px;transition:transform .25s,box-shadow .25s}
+  .btn.primary{background:linear-gradient(90deg,var(--blue),var(--cyan));color:#04101a;box-shadow:0 10px 34px rgba(34,229,255,.25)}
+  .btn.ghost{color:var(--fg);border:1px solid rgba(34,229,255,.5)}
+  .btn:hover{transform:translateY(-2px)}
+  .btn svg{width:18px;height:18px}
+  footer{margin-top:60px;border-top:1px solid var(--line);text-align:center;padding:26px 22px max(30px,env(safe-area-inset-bottom));font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:rgba(233,241,251,.4)}
+  footer a{color:var(--muted);text-decoration:none;display:block;margin-bottom:10px;font-size:11px}
+  [data-lang]{display:none}
+  html[lang^="pt"] [data-lang="pt"],html[lang^="en"] [data-lang="en"]{display:revert}
+  html[lang^="pt"] span[data-lang="pt"],html[lang^="en"] span[data-lang="en"]{display:inline}
+  html[lang^="pt"] em[data-lang="pt"],html[lang^="en"] em[data-lang="en"]{display:inline}
+  @media(min-width:760px){.g4{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.steps{grid-template-columns:repeat(6,1fr)}
+    .steps::before{content:"";position:absolute;left:8%;right:8%;top:21px;height:1px;background:linear-gradient(90deg,var(--blue),var(--cyan))}}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+  .lead strong,.intro strong,.card strong{color:var(--fg);font-weight:500}
+  .intro{color:var(--muted);font-weight:300;max-width:70ch;margin:-8px 0 28px;font-size:15px}
+  .card.wide{padding:28px}.card.wide h3{font-size:15px;margin-bottom:12px}.card.wide p{font-size:15px;max-width:80ch}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);border:1px solid rgba(34,229,255,.35);border-radius:999px;padding:6px 12px;background:rgba(34,229,255,.06)}
+  .steps{grid-template-columns:1fr!important;gap:18px!important}
+  .step{display:flex;align-items:center;gap:14px;text-align:left}
+  .step b{margin:0!important;flex:none}
+  .step>span{font-size:12px!important;letter-spacing:.08em!important;color:var(--fg)!important}
+  .flow{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:14px;overflow:hidden}
+  .flow svg{display:block;width:100%;height:auto}
+  .flow-d{display:none!important}.flow-m{display:block}
+  .fl-box{fill:rgba(14,26,44,.7);stroke:rgba(60,140,255,.45);stroke-width:1.2}
+  .fl-node circle{fill:#060b14;stroke:#22e5ff;stroke-width:1.5;filter:drop-shadow(0 0 6px rgba(34,229,255,.55))}
+  .fl-n{fill:#22e5ff;font-size:16px;font-weight:500;text-anchor:middle;dominant-baseline:central}
+  .fl-t{fill:#e9f1fb;font-size:13px;font-weight:500;text-anchor:middle}
+  .fl-s{fill:rgba(233,241,251,.6);font-size:10px;text-anchor:middle}
+  .fl-s2{fill:rgba(233,241,251,.62);font-size:9.5px;text-anchor:middle;letter-spacing:.06em}
+  .fl-h{fill:#e9f1fb;font-size:12px;font-weight:700;text-anchor:middle;letter-spacing:.2em}
+  .fl-cap{fill:#22e5ff;font-size:15px;font-weight:700;text-anchor:middle}
+  .cy{fill:#22e5ff!important;letter-spacing:.16em}
+  .L{text-anchor:start!important}
+  .fl-ln{stroke:#22e5ff;stroke-width:1.4;opacity:.85}
+  .fl-loop{fill:none;stroke:#2f7bff;stroke-width:1.4;stroke-dasharray:5 5}
+  .flow [data-lang]{display:none}
+  html[lang^="pt"] .flow [data-lang="pt"],html[lang^="en"] .flow [data-lang="en"]{display:inline}
+  @media(min-width:760px){
+    .steps{grid-template-columns:repeat(5,1fr)!important}
+    .step{flex-direction:column;text-align:center}
+    .step>span{font-size:10px!important}
+    .steps::before{left:10%!important;right:10%!important}
+    .flow-d{display:block!important}.flow-m{display:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../"><span data-lang="pt">← Meus projetos</span><span data-lang="en">← My projects</span></a>
+    <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-set="pt" aria-pressed="true">PT</button><button type="button" data-set="en" aria-pressed="false">EN</button></div>
+  </div>
+
+  <img class="banner" src="assets/banner.jpg" alt="Intellsec — Threat Intelligence Engineering. Cyber intelligence, protection and automations for secure decisions." width="1600" height="640" fetchpriority="high">
+
+  <p class="kicker"><span data-lang="pt">// Threat Intelligence Assessment orientado a negócio</span><span data-lang="en">// Business-driven Threat Intelligence Assessment</span></p>
+  <h1>
+    <span data-lang="pt">Sua defesa calibrada pelo <em>risco real</em> do seu negócio — não por um checklist genérico.</span>
+    <span data-lang="en">Your defense calibrated by your business’s <em>real risk</em> — not by a generic checklist.</span>
+  </h1>
+  <p class="lead">
+    <span data-lang="pt">A Intellsec avalia a postura de <strong>threat intelligence</strong> da sua empresa, entende os gaps e mapeia as oportunidades de evolução a partir do que realmente sustenta a sua operação. Vamos além do diagnóstico: atuamos como <strong>consultoria de CTI</strong>, estruturando e implementando o programa de inteligência — requisitos de inteligência (PIRs), fontes e coleta, processos de análise, integração com SOC, resposta a incidentes e gestão de vulnerabilidades, além de automações. Depois, acompanhamos a evolução: não entregamos um relatório e desaparecemos.</span>
+    <span data-lang="en">Intellsec assesses your company’s <strong>threat intelligence</strong> posture, understands the gaps and maps opportunities for improvement based on what truly sustains your operations. We go beyond the diagnosis: we act as a <strong>CTI consultancy</strong>, building and implementing the intelligence program — intelligence requirements (PIRs), sources and collection, analysis processes, integration with the SOC, incident response and vulnerability management, plus automation. Then we track your progress: we don’t hand over a report and disappear.</span>
+  </p>
+
+  <section>
+    <h2><span data-lang="pt">O que entregamos</span><span data-lang="en">What we deliver</span></h2>
+    <div class="card wide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      <h3><span data-lang="pt">Avaliação de maturidade e construção do programa de CTI</span><span data-lang="en">CTI maturity assessment and program build</span></h3>
+      <p><span data-lang="pt">Avaliamos a maturidade de cyber security do cliente por meio de um mapeamento estruturado, usando o <strong>Framework IRIS</strong>, criado pela Intellsec. O objetivo é construir um <strong>Threat Intelligence Program</strong> efetivo: aproveitamos o que o cliente já tem e, quando necessário, implementamos as capacidades específicas que fazem um programa de CTI funcionar na prática — do requisito de inteligência até a entrega operacional.</span>
+         <span data-lang="en">We assess the client’s cyber security maturity through structured mapping, using the <strong>IRIS Framework</strong>, created by Intellsec. The goal is to build an effective <strong>Threat Intelligence Program</strong>: we leverage what the client already has and, when needed, implement the specific capabilities that make a CTI program work in practice — from the intelligence requirement to operational delivery.</span></p>
+      <div class="tags">
+        <span class="tag"><span data-lang="pt">Diagnóstico de maturidade</span><span data-lang="en">Maturity diagnosis</span></span>
+        <span class="tag">PIRs</span>
+        <span class="tag"><span data-lang="pt">Fontes e coleta</span><span data-lang="en">Sources &amp; collection</span></span>
+        <span class="tag"><span data-lang="pt">Integração SOC / IR / VM</span><span data-lang="en">SOC / IR / VM integration</span></span>
+        <span class="tag"><span data-lang="pt">Automação de CTI</span><span data-lang="en">CTI automation</span></span>
+        <span class="tag"><span data-lang="pt">Relatórios e métricas</span><span data-lang="en">Reporting &amp; metrics</span></span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span data-lang="pt">Como trabalhamos</span><span data-lang="en">How we work</span></h2>
+    <h3 class="sub"><span data-lang="pt">Framework IRIS — Intellsec Risk Intelligence System</span><span data-lang="en">IRIS Framework — Intellsec Risk Intelligence System</span></h3>
+    <p class="intro"><span data-lang="pt">O IRIS foi criado pelo time da Intellsec para transformar o contexto de negócio do cliente em um programa de threat intelligence prático, mensurável e em evolução contínua.</span><span data-lang="en">IRIS was created by the Intellsec team to turn the client’s business context into a practical, measurable and continuously evolving threat intelligence program.</span></p>
+    <div class="steps">
+      <div class="step"><b>1</b><span><span data-lang="pt">Radar de contexto de ameaças e entendimento do cliente</span><span data-lang="en">Threat context radar and client understanding</span></span></div>
+      <div class="step"><b>2</b><span><span data-lang="pt">Mapeamento de oportunidades</span><span data-lang="en">Opportunity mapping</span></span></div>
+      <div class="step"><b>3</b><span><span data-lang="pt">Definição dos PIRs (Priority Intelligence Requirements)</span><span data-lang="en">Defining the PIRs (Priority Intelligence Requirements)</span></span></div>
+      <div class="step"><b>4</b><span><span data-lang="pt">Análise de melhorias e implementação</span><span data-lang="en">Improvement analysis and implementation</span></span></div>
+      <div class="step"><b>5</b><span><span data-lang="pt">Avaliação e feedback</span><span data-lang="en">Assessment and feedback</span></span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span data-lang="pt">Jornada da consultoria</span><span data-lang="en">Consulting journey</span></h2>
+    <h3 class="sub"><span data-lang="pt">Do primeiro mapeamento do cliente até a CTI as a Service</span><span data-lang="en">From the first client mapping to CTI as a Service</span></h3>
+    <div class="flow">
+<svg class="flow-d" viewBox="0 10 1040 295" role="img" aria-label="Fluxo da consultoria IRIS" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#22e5ff"/></marker>
+<linearGradient id="gcap" x1="0" x2="1"><stop offset="0" stop-color="#2f7bff"/><stop offset="1" stop-color="#22e5ff"/></linearGradient></defs>
+<rect class="fl-box" x="10" y="130" width="120" height="80" rx="12"/>
+<text class="fl-h" x="70" y="164" data-lang="pt">CLIENTE</text><text class="fl-h" x="70" y="164" data-lang="en">CLIENT</text>
+<text class="fl-s2" x="70" y="182" data-lang="pt">negócio, time</text><text class="fl-s2" x="70" y="182" data-lang="en">business, team</text><text class="fl-s2" x="70" y="195" data-lang="pt">e ferramentas</text><text class="fl-s2" x="70" y="195" data-lang="en">& tools</text><text class="fl-s2 cy" x="176" y="148" data-lang="pt">CONSULTOR</text><text class="fl-s2 cy" x="176" y="148" data-lang="en">CONSULTANT</text>
+<text class="fl-s2 cy" x="176" y="160" data-lang="pt">INTELLSEC</text><text class="fl-s2 cy" x="176" y="160" data-lang="en">INTELLSEC</text>
+<line class="fl-ln" x1="132" y1="170" x2="218" y2="170" marker-end="url(#ah)"/>
+<g class="fl-node"><circle cx="250" cy="170" r="28"/></g><text class="fl-n" x="250" y="171">1</text>
+<text class="fl-t" x="250" y="232" data-lang="pt">Radar de contexto</text><text class="fl-t" x="250" y="232" data-lang="en">Context & threat</text>
+<text class="fl-s" x="250" y="268" data-lang="pt">threat landscape</text><text class="fl-s" x="250" y="268" data-lang="en">client threat landscape</text>
+<text class="fl-t" x="250" y="248" data-lang="pt">e ameaças</text><text class="fl-t" x="250" y="248" data-lang="en">radar</text>
+<text class="fl-s" x="250" y="281" data-lang="pt">e entendimento do cliente</text><text class="fl-s" x="250" y="281" data-lang="en">and understanding</text>
+<line class="fl-ln" x1="280" y1="170" x2="370" y2="170" marker-end="url(#ah)"/>
+<g class="fl-node"><circle cx="400" cy="170" r="28"/></g><text class="fl-n" x="400" y="171">2</text>
+<text class="fl-t" x="400" y="232" data-lang="pt">Mapeamento de</text><text class="fl-t" x="400" y="232" data-lang="en">Opportunity</text>
+<text class="fl-s" x="400" y="268" data-lang="pt">gaps de maturidade</text><text class="fl-s" x="400" y="268" data-lang="en">maturity gaps</text>
+<text class="fl-t" x="400" y="248" data-lang="pt">oportunidades</text><text class="fl-t" x="400" y="248" data-lang="en">mapping</text>
+<text class="fl-s" x="400" y="281" data-lang="pt">e oportunidades</text><text class="fl-s" x="400" y="281" data-lang="en">and opportunities</text>
+<line class="fl-ln" x1="430" y1="170" x2="520" y2="170" marker-end="url(#ah)"/>
+<g class="fl-node"><circle cx="550" cy="170" r="28"/></g><text class="fl-n" x="550" y="171">3</text>
+<text class="fl-t" x="550" y="232" data-lang="pt">Definição</text><text class="fl-t" x="550" y="232" data-lang="en">Defining</text>
+<text class="fl-s" x="550" y="268" data-lang="pt">Priority Intelligence</text><text class="fl-s" x="550" y="268" data-lang="en">Priority Intelligence</text>
+<text class="fl-t" x="550" y="248" data-lang="pt">dos PIRs</text><text class="fl-t" x="550" y="248" data-lang="en">the PIRs</text>
+<text class="fl-s" x="550" y="281" data-lang="pt">Requirements</text><text class="fl-s" x="550" y="281" data-lang="en">Requirements</text>
+<line class="fl-ln" x1="580" y1="170" x2="670" y2="170" marker-end="url(#ah)"/>
+<g class="fl-node"><circle cx="700" cy="170" r="28"/></g><text class="fl-n" x="700" y="171">4</text>
+<text class="fl-t" x="700" y="232" data-lang="pt">Melhorias e</text><text class="fl-t" x="700" y="232" data-lang="en">Improvements &</text>
+<text class="fl-s" x="700" y="268" data-lang="pt">processos, fontes</text><text class="fl-s" x="700" y="268" data-lang="en">processes, sources</text>
+<text class="fl-t" x="700" y="248" data-lang="pt">implementação</text><text class="fl-t" x="700" y="248" data-lang="en">implementation</text>
+<text class="fl-s" x="700" y="281" data-lang="pt">e automações de CTI</text><text class="fl-s" x="700" y="281" data-lang="en">and CTI automation</text>
+<line class="fl-ln" x1="730" y1="170" x2="820" y2="170" marker-end="url(#ah)"/>
+<g class="fl-node"><circle cx="850" cy="170" r="28"/></g><text class="fl-n" x="850" y="171">5</text>
+<text class="fl-t" x="850" y="232" data-lang="pt">Avaliação e</text><text class="fl-t" x="850" y="232" data-lang="en">Assessment &</text>
+<text class="fl-s" x="850" y="268" data-lang="pt">medir, ajustar</text><text class="fl-s" x="850" y="268" data-lang="en">measure, adjust</text>
+<text class="fl-t" x="850" y="248" data-lang="pt">feedback</text><text class="fl-t" x="850" y="248" data-lang="en">feedback</text>
+<text class="fl-s" x="850" y="281" data-lang="pt">e evoluir</text><text class="fl-s" x="850" y="281" data-lang="en">and evolve</text>
+<line class="fl-ln" x1="882" y1="170" x2="916" y2="170" marker-end="url(#ah)"/>
+<rect x="920" y="128" width="114" height="84" rx="14" fill="rgba(34,229,255,.08)" stroke="url(#gcap)" stroke-width="1.6"/>
+<text class="fl-cap" x="977" y="164" data-lang="pt">CTI as a</text><text class="fl-cap" x="977" y="164" data-lang="en">CTI as a</text>
+<text class="fl-cap" x="977" y="182" data-lang="pt">Service</text><text class="fl-cap" x="977" y="182" data-lang="en">Service</text>
+<text class="fl-s2" x="977" y="200" data-lang="pt">automações</text><text class="fl-s2" x="977" y="200" data-lang="en">automation</text>
+<path class="fl-loop" d="M850 138 C 850 52, 250 52, 250 138" marker-end="url(#ah)"/>
+<text class="fl-s2 cy" x="550" y="40" data-lang="pt">CICLO CONTÍNUO DE AVALIAÇÃO E FEEDBACK</text><text class="fl-s2 cy" x="550" y="40" data-lang="en">CONTINUOUS ASSESSMENT & FEEDBACK LOOP</text>
+</svg>
+<svg class="flow-m" viewBox="0 0 360 800" role="img" aria-label="Fluxo da consultoria IRIS" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#22e5ff"/></marker>
+<linearGradient id="gcap2" x1="0" x2="1"><stop offset="0" stop-color="#2f7bff"/><stop offset="1" stop-color="#22e5ff"/></linearGradient></defs>
+<rect class="fl-box" x="20" y="8" width="320" height="56" rx="12"/>
+<text class="fl-h" x="180" y="32" data-lang="pt">CLIENTE</text><text class="fl-h" x="180" y="32" data-lang="en">CLIENT</text>
+<text class="fl-s2" x="180" y="50" data-lang="pt">negócio, time e ferramentas</text><text class="fl-s2" x="180" y="50" data-lang="en">business, team & tools</text>
+<line class="fl-ln" x1="60" y1="66" x2="60" y2="106" marker-end="url(#ah2)"/>
+<text class="fl-s2 cy L" x="76" y="90" data-lang="pt">CONSULTOR INTELLSEC</text><text class="fl-s2 cy L" x="76" y="90" data-lang="en">INTELLSEC CONSULTANT</text>
+<g class="fl-node"><circle cx="60" cy="132" r="24"/></g><text class="fl-n" x="60" y="133">1</text>
+<text class="fl-t L" x="104" y="120" data-lang="pt">Radar de contexto e ameaças</text><text class="fl-t L" x="104" y="120" data-lang="en">Context & threat radar</text>
+<text class="fl-s L" x="104" y="140" data-lang="pt">threat landscape e entendimento do cliente</text><text class="fl-s L" x="104" y="140" data-lang="en">client threat landscape and understanding</text>
+<line class="fl-ln" x1="60" y1="158" x2="60" y2="222" marker-end="url(#ah2)"/>
+<g class="fl-node"><circle cx="60" cy="250" r="24"/></g><text class="fl-n" x="60" y="251">2</text>
+<text class="fl-t L" x="104" y="238" data-lang="pt">Mapeamento de oportunidades</text><text class="fl-t L" x="104" y="238" data-lang="en">Opportunity mapping</text>
+<text class="fl-s L" x="104" y="258" data-lang="pt">gaps de maturidade e oportunidades</text><text class="fl-s L" x="104" y="258" data-lang="en">maturity gaps and opportunities</text>
+<line class="fl-ln" x1="60" y1="276" x2="60" y2="340" marker-end="url(#ah2)"/>
+<g class="fl-node"><circle cx="60" cy="368" r="24"/></g><text class="fl-n" x="60" y="369">3</text>
+<text class="fl-t L" x="104" y="356" data-lang="pt">Definição dos PIRs</text><text class="fl-t L" x="104" y="356" data-lang="en">Defining the PIRs</text>
+<text class="fl-s L" x="104" y="376" data-lang="pt">Priority Intelligence Requirements</text><text class="fl-s L" x="104" y="376" data-lang="en">Priority Intelligence Requirements</text>
+<line class="fl-ln" x1="60" y1="394" x2="60" y2="458" marker-end="url(#ah2)"/>
+<g class="fl-node"><circle cx="60" cy="486" r="24"/></g><text class="fl-n" x="60" y="487">4</text>
+<text class="fl-t L" x="104" y="474" data-lang="pt">Melhorias e implementação</text><text class="fl-t L" x="104" y="474" data-lang="en">Improvements & implementation</text>
+<text class="fl-s L" x="104" y="494" data-lang="pt">processos, fontes e automações de CTI</text><text class="fl-s L" x="104" y="494" data-lang="en">processes, sources and CTI automation</text>
+<line class="fl-ln" x1="60" y1="512" x2="60" y2="576" marker-end="url(#ah2)"/>
+<g class="fl-node"><circle cx="60" cy="604" r="24"/></g><text class="fl-n" x="60" y="605">5</text>
+<text class="fl-t L" x="104" y="592" data-lang="pt">Avaliação e feedback</text><text class="fl-t L" x="104" y="592" data-lang="en">Assessment & feedback</text>
+<text class="fl-s L" x="104" y="612" data-lang="pt">medir, ajustar e evoluir</text><text class="fl-s L" x="104" y="612" data-lang="en">measure, adjust and evolve</text>
+<line class="fl-ln" x1="60" y1="630" x2="60" y2="694" marker-end="url(#ah2)"/>
+<rect x="20" y="694" width="320" height="64" rx="14" fill="rgba(34,229,255,.08)" stroke="url(#gcap2)" stroke-width="1.6"/>
+<text class="fl-cap" x="180" y="722" data-lang="pt">CTI as a Service</text><text class="fl-cap" x="180" y="722" data-lang="en">CTI as a Service</text>
+<text class="fl-s2" x="180" y="742" data-lang="pt">implementação e automações de CTI</text><text class="fl-s2" x="180" y="742" data-lang="en">CTI implementation & automation</text>
+<text class="fl-s2 cy" x="180" y="786" data-lang="pt">↺ CICLO CONTÍNUO DE AVALIAÇÃO E FEEDBACK</text><text class="fl-s2 cy" x="180" y="786" data-lang="en">↺ CONTINUOUS ASSESSMENT & FEEDBACK LOOP</text>
+</svg>
+    </div>
+  </section>
+
+  <section>
+    <h2><span data-lang="pt">Confidencialidade e conformidade</span><span data-lang="en">Confidentiality &amp; compliance</span></h2>
+    <p class="intro"><span data-lang="pt">Toda consultoria Intellsec segue um processo rigoroso de confidencialidade: as informações do seu negócio são tratadas com sigilo, usadas somente para o escopo contratado e protegidas em todo o ciclo do projeto.</span><span data-lang="en">Every Intellsec engagement follows a strict confidentiality process: your business information is handled in confidence, used only for the contracted scope and protected throughout the project lifecycle.</span></p>
+    <div class="grid g4">
+      <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 13h6M10 17h6"/></svg>
+        <h3><span data-lang="pt">NDA antes de tudo</span><span data-lang="en">NDA first</span></h3><p><span data-lang="pt">Acordo de confidencialidade assinado antes de qualquer troca de informações.</span><span data-lang="en">A confidentiality agreement is signed before any information is exchanged.</span></p></div>
+      <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10 11V9.5a2 2 0 014 0V11"/></svg>
+        <h3><span data-lang="pt">LGPD por padrão</span><span data-lang="en">LGPD by default</span></h3><p><span data-lang="pt">Tratamento de dados conforme a Lei nº 13.709/2018: finalidade, minimização e acesso restrito.</span><span data-lang="en">Data handled in line with Brazil’s LGPD (Law 13.709/2018): purpose limitation, minimization and restricted access.</span></p></div>
+      <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="3.5"/><path d="M11.5 12H21M17 12v3M20 12v2"/></svg>
+        <h3><span data-lang="pt">Acesso mínimo</span><span data-lang="en">Least access</span></h3><p><span data-lang="pt">Só o necessário, só para quem precisa — e entregas por canais seguros.</span><span data-lang="en">Only what’s needed, only for those who need it — with deliverables sent through secure channels.</span></p></div>
+      <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>
+        <h3><span data-lang="pt">Descarte seguro</span><span data-lang="en">Secure disposal</span></h3><p><span data-lang="pt">Retenção definida em contrato e eliminação dos dados ao final do projeto.</span><span data-lang="en">Retention defined in the contract and data deleted at the end of the project.</span></p></div>
+    </div>
+  </section>
+
+  <div class="cta">
+    <h2><span data-lang="pt">Vamos <em>conversar?</em></span><span data-lang="en">Let’s <em>talk.</em></span></h2>
+    <p><span data-lang="pt">Conte o contexto do seu negócio e desenhamos o ponto de partida.</span><span data-lang="en">Tell us about your business and we’ll design the starting point.</span></p>
+    <div class="btns">
+      <a class="btn primary" id="wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9.4 3 4 8.38 4 15.01c0 2.12.55 4.19 1.6 6.01L4 29l8.17-1.57a12.03 12.03 0 0 0 3.87.64C22.67 28.07 28 22.7 28 16.06 28 9.4 22.67 3 16.04 3Zm0 22.02c-1.2 0-2.38-.3-3.42-.87l-.5-.27-4.85.93.96-4.72-.3-.5a9.9 9.9 0 0 1-1.53-5.3c0-5.46 4.46-9.9 9.94-9.9 5.45 0 9.9 4.44 9.9 9.9 0 5.46-4.44 9.9-9.9 9.9l-.3-.17Zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.77-1.65-2.07-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg><span data-lang="pt">Falar no WhatsApp</span><span data-lang="en">Chat on WhatsApp</span></a>
+      <a class="btn ghost" id="mail" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span data-lang="pt">Enviar e-mail</span><span data-lang="en">Send an email</span></a>
+    </div>
+  </div>
+</div>
+<footer><a href="../"><span data-lang="pt">← Meus projetos</span><span data-lang="en">← My projects</span></a>Intellsec · Threat Intelligence Engineering</footer>
+
+<script>
+  /* >>> TROQUE AQUI os dados de contato <<< */
+  var WHATSAPP_NUMBER = "55SEUNUMERO";            // DDI+DDD+número, só dígitos (ex.: 5531999999999)
+  var EMAIL = "contato@intellsec.com.br";
+  var MSG = {pt:"Olá! Vim pelo site da Intellsec e gostaria de conversar sobre uma avaliação de risco.",
+             en:"Hi! I found Intellsec’s website and I’d like to talk about a risk assessment."};
+  function setLang(l){
+    document.documentElement.lang = l==='en' ? 'en' : 'pt-BR';
+    document.querySelectorAll('.lang button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.set===l?'true':'false'); });
+    document.getElementById('wa').href = "https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(MSG[l]);
+    document.getElementById('mail').href = "mailto:"+EMAIL+"?subject="+encodeURIComponent(l==='en'?"Intellsec — contact":"Intellsec — contato");
+    try{ localStorage.setItem('isec-lang', l); }catch(e){}
+  }
+  document.querySelectorAll('.lang button').forEach(function(b){ b.addEventListener('click',function(){ setLang(b.dataset.set); }); });
+  var s=null; try{ s=localStorage.getItem('isec-lang'); }catch(e){}
+  var q=new URLSearchParams(location.search).get('lang');
+  setLang(q==='en'||q==='pt'?q: s || ((navigator.language||'pt').toLowerCase().indexOf('pt')===0?'pt':'en'));
+</script>
+</body>
+</html>
